@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modality-Flow — Wireframes 6 Écrans</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',Arial,sans-serif;background:#f5f7fa;color:#1a1a1a;padding:24px}
+  h1{text-align:center;font-size:22px;font-weight:600;color:#1B4F91;margin-bottom:4px}
+  .subtitle{text-align:center;font-size:13px;color:#666;margin-bottom:24px}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:24px}
+  .tab{font-size:12px;font-weight:500;padding:7px 14px;border-radius:20px;border:1px solid #ddd;background:#fff;cursor:pointer;display:flex;align-items:center;gap:5px;color:#555;transition:.15s}
+  .tab.active{background:#1D6B4A;color:#fff;border-color:#1D6B4A}
+  .tab i{font-size:13px}
+  .screen-wrap{display:none;gap:32px;align-items:flex-start;justify-content:center;flex-wrap:wrap}
+  .screen-wrap.show{display:flex}
+  /* Phone */
+  .phone{width:240px;flex-shrink:0;border-radius:32px;overflow:hidden;border:3px solid #1a1a2e;background:#fff;box-shadow:0 0 0 8px #e8ecf4}
+  .sbar{background:#1a1a2e;height:28px;display:flex;align-items:center;justify-content:space-between;padding:0 14px}
+  .sbar span{color:#fff;font-size:10px;font-weight:500}
+  .appbar{background:#fff;border-bottom:1px solid #eee;padding:9px 12px;display:flex;align-items:center;justify-content:space-between}
+  .appbar.dk{background:#1a2744;border-color:rgba(255,255,255,.1)}
+  .appbar .ttl{font-size:12px;font-weight:600;color:#1a1a1a}
+  .appbar.dk .ttl{color:#fff}
+  .bnav{background:#fff;border-top:1px solid #eee;display:flex;justify-content:space-around;padding:8px 0}
+  .bni{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:9px;color:#888}
+  .bni.on{color:#1D6B4A}
+  .bni i{font-size:18px}
+  .mapbg{background:#1a2744;position:relative;overflow:hidden}
+  .grid-ov{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0,rgba(255,255,255,.04) 1px,transparent 1px,transparent 20px),repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0,rgba(255,255,255,.04) 1px,transparent 1px,transparent 20px)}
+  .road{position:absolute;background:rgba(255,255,255,.13);border-radius:2px}
+  .hz{position:absolute;border-radius:50%;opacity:.6}
+  .mpin{position:absolute;width:18px;height:18px;border-radius:50%;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff;font-weight:700}
+  .sheet{background:#fff;border-radius:14px 14px 0 0;padding:10px;margin-top:-14px;position:relative;z-index:2}
+  .chip{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:500;padding:5px 10px;border-radius:20px;border:1px solid;cursor:pointer}
+  .chip.on{background:#1D6B4A;color:#fff;border-color:#1D6B4A}
+  .chip.off{color:#666;border-color:#ddd;background:#f5f5f5}
+  .inp{width:100%;border:1px solid #ddd;border-radius:8px;padding:7px 10px;font-size:11px;background:#f8f9fb;outline:none;font-family:inherit;color:#1a1a1a}
+  .rc{border:1px solid #ddd;border-radius:10px;padding:8px;margin:4px 0;display:flex;gap:8px;align-items:center}
+  .rc.best{border-color:#1D6B4A;background:#f0faf5}
+  .bar{height:4px;border-radius:2px;margin-top:3px}
+  .kgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px 0}
+  .kc{background:#f5f7fa;border-radius:8px;padding:8px;text-align:center}
+  .kv{font-size:18px;font-weight:600;line-height:1}
+  .kl{font-size:9px;color:#888;margin-top:3px}
+  .tgl{width:28px;height:16px;border-radius:8px;flex-shrink:0;position:relative}
+  .tgl.on{background:#1D6B4A}
+  .tgl.off{background:#ccc}
+  .tgl::after{content:'';position:absolute;top:3px;width:10px;height:10px;border-radius:50%;background:#fff}
+  .tgl.on::after{right:3px}
+  .tgl.off::after{left:3px}
+  /* Detail panel */
+  .detail{flex:1;min-width:280px;max-width:500px}
+  .dtitle{font-size:16px;font-weight:600;color:#1a1a1a;margin-bottom:3px}
+  .dbadge-row{display:flex;gap:6px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+  .spr{font-size:10px;padding:2px 8px;border-radius:12px;background:#f0f0f0;border:1px solid #ddd;color:#555}
+  .b-red{background:#fff0f0;color:#c0392b;border:1px solid #f5c6c6;font-size:10px;padding:2px 8px;border-radius:12px;font-weight:500}
+  .b-ora{background:#fff8f0;color:#c25d1e;border:1px solid #f5dcc6;font-size:10px;padding:2px 8px;border-radius:12px;font-weight:500}
+  .b-grn{background:#f0fff8;color:#1D6B4A;border:1px solid #b6e8d5;font-size:10px;padding:2px 8px;border-radius:12px;font-weight:500}
+  .dsub{font-size:12px;color:#555;line-height:1.6;margin-bottom:14px}
+  .srow{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #f0f0f0}
+  .srow:last-of-type{border-bottom:none}
+  .srow i{font-size:16px;color:#888;flex-shrink:0;margin-top:1px}
+  .slbl{font-size:12px;font-weight:600;color:#1a1a1a;margin-bottom:2px}
+  .sdesc{font-size:11px;color:#666;line-height:1.5}
+  .us-row{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
+  .us{font-size:10px;padding:2px 8px;border-radius:20px;border:1px solid #ddd;background:#f8f9fb;color:#555}
+  .legend-box{background:#fff;border:1px solid #ddd;border-radius:8px;padding:10px;margin-top:14px;font-size:11px}
+  .legend-box h4{font-size:12px;font-weight:600;color:#1B4F91;margin-bottom:8px}
+  .leg-row{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+  .leg-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0}
+  footer{text-align:center;font-size:11px;color:#999;margin-top:32px;padding-top:16px;border-top:1px solid #eee}
+</style>
+</head>
+<body>
+
+<h1>Modality-Flow — Wireframes des 6 écrans</h1>
+<p class="subtitle">SAE 2 — Éco-Mobilité 2026 · Phase 3 : Conception UI/UX - SAIM Bahaeddine - Sami Bouchbout</p>
+
+<div class="tabs">
+  <button class="tab active" onclick="show(0)"><i class="ti ti-map-pin"></i>E1 Carte</button>
+  <button class="tab" onclick="show(1)"><i class="ti ti-route"></i>E2 Recherche</button>
+  <button class="tab" onclick="show(2)"><i class="ti ti-leaf"></i>E3 Résultat CO2</button>
+  <button class="tab" onclick="show(3)"><i class="ti ti-chart-line"></i>E4 Prédictions</button>
+  <button class="tab" onclick="show(4)"><i class="ti ti-wind"></i>E5 Qualité air</button>
+  <button class="tab" onclick="show(5)"><i class="ti ti-dashboard"></i>E6 Dashboard + RGPD</button>
+</div>
+
+<!-- ── E1 CARTE ────────────────────────────────────────────────────────────── -->
+<div class="screen-wrap show" id="s0">
+  <div class="phone">
+    <div class="sbar"><span>09:42</span><span>5G ●●●</span></div>
+    <div class="appbar dk">
+      <span class="ttl">Modality-Flow</span>
+      <span style="display:flex;gap:8px"><i class="ti ti-adjustments" style="color:#fff;font-size:16px"></i><i class="ti ti-bell" style="color:#fff;font-size:16px"></i></span>
+    </div>
+    <div class="mapbg" style="height:215px">
+      <div class="grid-ov"></div>
+      <div class="road" style="width:130px;height:4px;top:82px;left:15px;transform:rotate(-8deg)"></div>
+      <div class="road" style="width:3px;height:110px;top:35px;left:90px"></div>
+      <div class="road" style="width:100px;height:3px;top:135px;left:55px;transform:rotate(5deg)"></div>
+      <div class="hz" style="width:88px;height:88px;background:rgba(220,50,50,.7);top:24px;left:22px"></div>
+      <div class="hz" style="width:60px;height:60px;background:rgba(240,140,20,.65);top:98px;left:108px"></div>
+      <div class="hz" style="width:44px;height:44px;background:rgba(40,180,80,.6);top:145px;left:18px"></div>
+      <div class="mpin" style="background:#e53935;top:46px;left:48px">🚦</div>
+      <div class="mpin" style="background:#43a047;top:150px;left:24px">🚲</div>
+      <div class="mpin" style="background:#1565c0;top:100px;left:120px">🅿</div>
+      <div style="position:absolute;bottom:8px;right:8px;background:rgba(0,0,0,.65);border-radius:8px;padding:4px 8px;font-size:8px;color:#fff;display:flex;gap:6px">
+        <span style="color:#e53935">● Congestion</span>
+        <span style="color:#f9a825">● Modéré</span>
+        <span style="color:#43a047">● Fluide</span>
+      </div>
+    </div>
+    <div class="sheet">
+      <p style="font-size:11px;font-weight:600;margin-bottom:6px">Où allez-vous ?</p>
+      <input class="inp" placeholder="🔍 Saisir une destination..." style="margin-bottom:7px">
+      <div style="display:flex;gap:4px;flex-wrap:wrap">
+        <span class="chip on"><i class="ti ti-bike" style="font-size:11px"></i>Vélo</span>
+        <span class="chip off"><i class="ti ti-bus" style="font-size:11px"></i>Bus</span>
+        <span class="chip off"><i class="ti ti-car" style="font-size:11px"></i>P+R</span>
+        <span class="chip off"><i class="ti ti-leaf" style="font-size:11px"></i>Le + vert</span>
+      </div>
+    </div>
+    <div class="bnav">
+      <div class="bni on"><i class="ti ti-map-2"></i>Carte</div>
+      <div class="bni"><i class="ti ti-route"></i>Trajet</div>
+      <div class="bni"><i class="ti ti-wind"></i>Air</div>
+      <div class="bni"><i class="ti ti-chart-bar"></i>KPIs</div>
+      <div class="bni"><i class="ti ti-user"></i>Profil</div>
+    </div>
+  </div>
+  <div class="detail">
+    <p class="dtitle">E1 — Carte thermique temps réel</p>
+    <div class="dbadge-row">
+      <span class="spr">Sprint 1 — Semaine 4</span>
+      <span class="b-red">Critique</span>
+      <span class="b-grn">Pôle A — Conception</span>
+    </div>
+    <p class="dsub">Carte OpenStreetMap plein écran avec calques de flux de mobilité en temps réel. Zones de congestion colorées (rouge/orange/vert). Marqueurs VLS, P+R et bus alimentés par le dataset simulé JSON en Sprint 1, remplacés par les APIs réelles JCDecaux / GTFS en Sprint 2+.</p>
+    <div class="srow"><i class="ti ti-map-pin"></i><div><div class="slbl">Cartographie</div><div class="sdesc">flutter_map (wrapper Flutter de Leaflet.js) + tuiles OpenStreetMap gratuites. Centrage automatique sur position GPS utilisateur (sous consentement). Tiles mis en cache hors ligne (50 Mo max).</div></div></div>
+    <div class="srow"><i class="ti ti-layers-subtract"></i><div><div class="slbl">Calques toggleables</div><div class="sdesc">Calque 1 : heatmap congestion trafic (rouge=saturé, orange=modéré, vert=fluide). Calque 2 : stations VLS (vert=dispo, rouge=vide). Calque 3 : P+R (% occupation). FAB en bas à droite pour activer/désactiver.</div></div></div>
+    <div class="srow"><i class="ti ti-refresh"></i><div><div class="slbl">Mise à jour</div><div class="sdesc">Polling REST toutes les 2 minutes. Spinner discret en coin supérieur droit. Timestamp "Mis à jour il y a 1 min" visible.</div></div></div>
+    <div class="srow"><i class="ti ti-search"></i><div><div class="slbl">Bottom sheet</div><div class="sdesc">Sheet glissant depuis le bas : saisie destination + sélecteur mode. Bouton "Calculer" navigue vers E2. Long press sur carte → définit l'origine ou la destination directement.</div></div></div>
+    <div class="legend-box">
+      <h4>Légende carte</h4>
+      <div class="leg-row"><div class="leg-dot" style="background:#e53935"></div><span>Zone rouge — Congestion élevée (> 80% capacité)</span></div>
+      <div class="leg-row"><div class="leg-dot" style="background:#f9a825"></div><span>Zone orange — Flux modéré (50–80%)</span></div>
+      <div class="leg-row"><div class="leg-dot" style="background:#43a047"></div><span>Zone verte — Circulation fluide (< 50%)</span></div>
+      <div class="leg-row"><div class="leg-dot" style="background:#1565c0"></div><span>🅿 Parking P+R — % occupation</span></div>
+      <div class="leg-row"><div class="leg-dot" style="background:#43a047"></div><span>🚲 Station VLS — Vélos disponibles</span></div>
+    </div>
+    <div class="us-row"><span class="us">US-001</span><span class="us">US-002</span><span class="us">US-003</span><span class="us">US-004</span><span class="us">US-005</span><span class="us">US-006</span><span class="us">US-007</span><span class="us">US-008</span></div>
+  </div>
+</div>
+
+<!-- ── E2 RECHERCHE ────────────────────────────────────────────────────────── -->
+<div class="screen-wrap" id="s1">
+  <div class="phone">
+    <div class="sbar"><span>09:45</span><span>5G ●●●</span></div>
+    <div class="appbar">
+      <span style="display:flex;align-items:center;gap:6px"><i class="ti ti-arrow-left" style="font-size:16px;color:#888"></i><span class="ttl">Calcul d'itinéraire</span></span>
+      <i class="ti ti-heart" style="font-size:16px;color:#888"></i>
+    </div>
+    <div style="padding:10px;background:#fff;min-height:390px">
+      <div style="background:#f5f7fa;border-radius:12px;padding:10px;margin-bottom:10px">
+        <div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #e8e8e8">
+          <i class="ti ti-circle-filled" style="color:#43a047;font-size:10px"></i>
+          <input value="Gare Saint-Roch" style="border:none;background:transparent;font-size:11px;flex:1;outline:none;color:#1a1a1a;font-family:inherit">
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:7px 0">
+          <i class="ti ti-map-pin" style="color:#e53935;font-size:14px"></i>
+          <input value="Faculté de Médecine" style="border:none;background:transparent;font-size:11px;flex:1;outline:none;color:#1a1a1a;font-family:inherit">
+        </div>
+      </div>
+      <p style="font-size:10px;font-weight:600;color:#888;margin-bottom:7px">MODE DE TRANSPORT</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:12px">
+        <div class="chip on" style="justify-content:center;padding:9px"><i class="ti ti-bike"></i>Vélo VLS</div>
+        <div class="chip off" style="justify-content:center;padding:9px"><i class="ti ti-bus"></i>Bus / Tram</div>
+        <div class="chip off" style="justify-content:center;padding:9px"><i class="ti ti-car"></i>P+R + Bus</div>
+        <div class="chip on" style="justify-content:center;padding:9px;background:#f0faf5;color:#1D6B4A;border-color:#1D6B4A"><i class="ti ti-leaf"></i>Le + vert ✓</div>
+      </div>
+      <p style="font-size:10px;font-weight:600;color:#888;margin-bottom:6px">DÉPART</p>
+      <div style="display:flex;gap:5px;margin-bottom:14px">
+        <div style="border:1px solid #1D6B4A;color:#1D6B4A;font-size:10px;padding:5px 10px;border-radius:20px;font-weight:500">Maintenant</div>
+        <div style="border:1px solid #ddd;color:#888;font-size:10px;padding:5px 10px;border-radius:20px">08h30</div>
+        <div style="border:1px solid #ddd;color:#888;font-size:10px;padding:5px 10px;border-radius:20px">Arrivée à</div>
+      </div>
+      <button onclick="show(2)" style="width:100%;background:#1D6B4A;color:#fff;border:none;border-radius:10px;padding:12px;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;font-family:inherit">
+        <i class="ti ti-route"></i>Calculer l'itinéraire éco
+      </button>
+      <div style="margin-top:12px;padding-top:10px;border-top:1px solid #f0f0f0">
+        <p style="font-size:10px;color:#888;margin-bottom:6px">Trajets récents</p>
+        <div style="display:flex;align-items:center;gap:6px;padding:4px 0;font-size:11px;color:#555"><i class="ti ti-clock" style="font-size:12px;color:#bbb"></i>Mairie → Corum</div>
+        <div style="display:flex;align-items:center;gap:6px;padding:4px 0;font-size:11px;color:#555"><i class="ti ti-clock" style="font-size:12px;color:#bbb"></i>Antigone → Odysseum</div>
+        <div style="display:flex;align-items:center;gap:6px;padding:4px 0;font-size:11px;color:#555"><i class="ti ti-star" style="font-size:12px;color:#f9a825"></i>Gare → Fac Médecine ★</div>
+      </div>
+    </div>
+  </div>
+  <div class="detail">
+    <p class="dtitle">E2 — Recherche d'itinéraire éco</p>
+    <div class="dbadge-row"><span class="spr">Sprint 1–2 · S4–S5</span><span class="b-red">Critique</span><span class="b-grn">Pôle A</span></div>
+    <p class="dsub">Écran de saisie du trajet avec autocomplétion Nominatim (OSM). 4 modes de transport sélectionnables via chips. Option "Le + vert" choisit automatiquement l'itinéraire avec l'empreinte CO2 la plus basse. Planification du départ (maintenant / heure fixe / heure d'arrivée souhaitée).</p>
+    <div class="srow"><i class="ti ti-input-search"></i><div><div class="slbl">Autocomplétion d'adresse</div><div class="sdesc">API OpenStreetMap Nominatim (gratuite, aucun quota API key). Suggestions dès 3 caractères. Fallback offline : liste de 200 POI Montpellier hardcodée en JSON local.</div></div></div>
+    <div class="srow"><i class="ti ti-bike"></i><div><div class="slbl">Mode "Le + vert"</div><div class="sdesc">Algorithme : calcule les CO2 de chaque mode disponible pour le trajet → sélectionne le mode le moins émetteur. Si ex-aequo CO2=0 (vélo vs marche) → choisit le plus rapide.</div></div></div>
+    <div class="srow"><i class="ti ti-clock"></i><div><div class="slbl">Planification horaire</div><div class="sdesc">Timepicker Flutter natif. Calcul heure d'arrivée = heure_depart + duree_mode. Intégration prédiction Prophet : si heure de départ correspond à un pic de saturation → alerte et suggestion horaire alternatif.</div></div></div>
+    <div class="srow"><i class="ti ti-heart"></i><div><div class="slbl">Favoris (Sprint 3 — US-014)</div><div class="sdesc">Icône ♥ en haut à droite → sauvegarde du trajet O/D + mode préféré. Stockage SharedPreferences Flutter. Accès rapide depuis la liste "Trajets récents".</div></div></div>
+    <div class="us-row"><span class="us">US-009</span><span class="us">US-010</span><span class="us">US-014</span><span class="us">US-015</span></div>
+  </div>
+</div>
+
+<!-- ── E3 RÉSULTAT ─────────────────────────────────────────────────────────── -->
+<div class="screen-wrap" id="s2">
+  <div class="phone">
+    <div class="sbar"><span>09:47</span><span>5G ●●●</span></div>
+    <div class="appbar">
+      <span style="display:flex;align-items:center;gap:6px"><i class="ti ti-arrow-left" style="font-size:16px;color:#888"></i><span class="ttl">Gare → Fac Médecine</span></span>
+      <span style="background:#e6f9f0;color:#1D6B4A;font-size:10px;padding:3px 8px;border-radius:12px;font-weight:500">2,4 km</span>
+    </div>
+    <div class="mapbg" style="height:155px">
+      <div class="grid-ov"></div>
+      <div class="road" style="width:115px;height:3px;top:72px;left:22px;transform:rotate(-10deg)"></div>
+      <div class="road" style="width:3px;height:84px;top:28px;left:100px"></div>
+      <div style="position:absolute;top:70px;left:24px;width:84px;height:3px;background:#43a047;border-radius:2px;transform:rotate(-10deg)"></div>
+      <div style="position:absolute;top:28px;left:98px;width:3px;height:46px;background:#43a047;border-radius:2px"></div>
+      <div style="position:absolute;top:68px;left:20px;width:8px;height:8px;border-radius:50%;background:#43a047;box-shadow:0 0 0 4px rgba(67,160,71,.3)"></div>
+      <div style="position:absolute;top:24px;left:96px;width:8px;height:8px;border-radius:50%;background:#e53935;box-shadow:0 0 0 4px rgba(229,57,53,.3)"></div>
+    </div>
+    <div class="sheet" style="padding:8px">
+      <p style="font-size:10px;font-weight:700;color:#1D6B4A;margin-bottom:6px;display:flex;align-items:center;gap:4px"><i class="ti ti-leaf" style="font-size:13px"></i>Comparatif modes — CO2</p>
+      <div class="rc best">
+        <i class="ti ti-bike" style="font-size:20px;color:#1D6B4A"></i>
+        <div style="flex:1">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:11px;font-weight:600;color:#1D6B4A">Vélo VLS</span>
+            <span style="background:#e6f9f0;color:#1D6B4A;font-size:10px;padding:2px 7px;border-radius:10px;font-weight:500">0 g CO2 ★</span>
+          </div>
+          <div style="font-size:10px;color:#888">18 min · 0,00 €</div>
+          <div class="bar" style="background:#43a047;width:4%"></div>
+        </div>
+      </div>
+      <div class="rc">
+        <i class="ti ti-bus" style="font-size:20px;color:#1565c0"></i>
+        <div style="flex:1">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:11px;font-weight:500">Bus L1</span>
+            <span style="font-size:10px;color:#888">214 g CO2</span>
+          </div>
+          <div style="font-size:10px;color:#888">12 min · 1,80 €</div>
+          <div class="bar" style="background:#1565c0;width:52%"></div>
+        </div>
+      </div>
+      <div class="rc">
+        <i class="ti ti-car" style="font-size:20px;color:#e53935"></i>
+        <div style="flex:1">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:11px;font-weight:500">Voiture</span>
+            <span style="font-size:10px;color:#e53935;font-weight:600">410 g CO2</span>
+          </div>
+          <div style="font-size:10px;color:#888">8 min · 4,50 €</div>
+          <div class="bar" style="background:#e53935;width:100%"></div>
+        </div>
+      </div>
+      <button onclick="show(0)" style="width:100%;background:#1D6B4A;color:#fff;border:none;border-radius:9px;padding:10px;font-size:11px;font-weight:600;cursor:pointer;margin-top:6px;display:flex;align-items:center;justify-content:center;gap:5px;font-family:inherit">
+        <i class="ti ti-navigation"></i>Démarrer — Vélo VLS
+      </button>
+    </div>
+  </div>
+  <div class="detail">
+    <p class="dtitle">E3 — Résultat itinéraire & comparatif CO2</p>
+    <div class="dbadge-row"><span class="spr">Sprint 2 · S5</span><span class="b-red">Critique</span><span class="b-grn">Pôle A</span></div>
+    <p class="dsub">Affichage du tracé sur la carte (polyline colorée selon le mode) + tableau comparatif des 3 options. Badge étoile sur l'option la moins polluante. Barres CO2 proportionnelles. Facteurs ADEME 2023. Alerte pollution si AQI > 75 sur le tracé vélo (Sprint 3).</p>
+    <div class="srow"><i class="ti ti-leaf"></i><div><div class="slbl">Calcul CO2 ADEME 2023</div><div class="sdesc">Formule : co2_g = distance_km × facteur_mode. Vélo = 0 g/km · Tram = 23 g/km · Bus = 89 g/km · P+R+Bus = 55 g/km · Voiture = 171 g/km. Source : Base Carbone ADEME.</div></div></div>
+    <div class="srow"><i class="ti ti-chart-bar"></i><div><div class="slbl">Barre CO2 proportionnelle</div><div class="sdesc">Largeur de la barre = co2_mode / co2_voiture × 100%. Voiture = référence 100%. Code couleur : vert → bleu → orange → rouge. Visuellement frappant pour inciter le mode doux.</div></div></div>
+    <div class="srow"><i class="ti ti-map"></i><div><div class="slbl">Tracé sur carte</div><div class="sdesc">Polyline verte (vélo), bleue (bus/tram), rouge (voiture) sur flutter_map. Marqueurs A (départ) et B (arrivée). Tap sur le tracé = détail des étapes (changement à la station X, durée à pied Y min).</div></div></div>
+    <div class="srow"><i class="ti ti-alert-triangle"></i><div><div class="slbl">Alerte pollution (Sprint 3)</div><div class="sdesc">Si AQI > 75 sur le tracé du mode vélo → bandeau orange : "Zone polluée sur votre trajet. L'option bus est recommandée." Lien vers E5 Qualité de l'air.</div></div></div>
+    <div class="srow"><i class="ti ti-trees"></i><div><div class="slbl">Widget CO2 économisé</div><div class="sdesc">Si option verte choisie vs voiture : affiche "Vous économisez 410 g CO2 — équivalent à 0,002 trajet Paris-Marseille avion". Renforce l'impact positif.</div></div></div>
+    <div class="us-row"><span class="us">US-011</span><span class="us">US-012</span><span class="us">US-013</span><span class="us">US-016</span><span class="us">US-017</span></div>
+  </div>
+</div>
+
+<!-- ── E4 PRÉDICTIONS ──────────────────────────────────────────────────────── -->
+<div class="screen-wrap" id="s3">
+  <div class="phone">
+    <div class="sbar"><span>09:52</span><span>5G ●●●</span></div>
+    <div class="appbar">
+      <span class="ttl">Prédictions affluence</span>
+      <i class="ti ti-bell" style="font-size:16px;color:#888"></i>
+    </div>
+    <div style="padding:10px;background:#fff;min-height:390px">
+      <div style="display:flex;gap:4px;margin-bottom:9px;overflow-x:auto">
+        <div style="border:1px solid #1D6B4A;color:#1D6B4A;font-size:10px;padding:4px 9px;border-radius:20px;font-weight:500;white-space:nowrap">P+R Mosson</div>
+        <div style="border:1px solid #ddd;color:#888;font-size:10px;padding:4px 9px;border-radius:20px;white-space:nowrap">VLS Comédie</div>
+        <div style="border:1px solid #ddd;color:#888;font-size:10px;padding:4px 9px;border-radius:20px;white-space:nowrap">P+R Odysseum</div>
+      </div>
+      <div style="background:#f5f7fa;border-radius:10px;padding:9px;margin-bottom:9px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+          <span style="font-size:11px;font-weight:600">P+R Mosson — J+1</span>
+          <span style="background:#fff8f0;color:#c25d1e;border:1px solid #f5dcc6;font-size:9px;padding:2px 6px;border-radius:10px">Modèle Prophet</span>
+        </div>
+        <svg width="100%" height="68" viewBox="0 0 200 68" style="display:block">
+          <defs>
+            <linearGradient id="grd" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0%" stop-color="#1D6B4A" stop-opacity=".18"/>
+              <stop offset="100%" stop-color="#1D6B4A" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path d="M0 56 C20 56,28 52,38 42 C48 30,50 12,62 10 C74 8,80 30,92 42 C104 54,110 58,124 56 C138 54,148 46,165 44 C178 42,188 50,200 52 L200 68 L0 68Z" fill="url(#grd)"/>
+          <path d="M0 56 C20 56,28 52,38 42 C48 30,50 12,62 10 C74 8,80 30,92 42 C104 54,110 58,124 56 C138 54,148 46,165 44 C178 42,188 50,200 52" fill="none" stroke="#1D6B4A" stroke-width="2.5"/>
+          <line x1="62" y1="0" x2="62" y2="68" stroke="#e53935" stroke-width="1" stroke-dasharray="3,2"/>
+          <line x1="0" y1="20" x2="200" y2="20" stroke="#f9a825" stroke-width="1" stroke-dasharray="3,2"/>
+          <text x="64" y="9" font-size="8" fill="#e53935" font-family="Arial">Pic 08h</text>
+          <text x="2" y="17" font-size="7" fill="#f9a825" font-family="Arial">Seuil 80%</text>
+          <circle cx="62" cy="10" r="5" fill="#e53935"/>
+        </svg>
+        <div style="display:flex;justify-content:space-between;font-size:9px;color:#aaa;margin-top:2px">
+          <span>6h</span><span>8h</span><span>10h</span><span>12h</span><span>15h</span><span>18h</span><span>21h</span>
+        </div>
+      </div>
+      <div style="background:#fff0f0;border:1px solid #f5c6c6;border-radius:8px;padding:8px;margin-bottom:9px;display:flex;gap:8px;align-items:center">
+        <i class="ti ti-alert-triangle" style="font-size:18px;color:#c0392b"></i>
+        <div>
+          <p style="font-size:11px;font-weight:600;color:#c0392b">Saturation prévue à 08h15</p>
+          <p style="font-size:10px;color:#c0392b">Partez avant 07h45 ou après 09h30</p>
+        </div>
+      </div>
+      <p style="font-size:10px;font-weight:600;margin-bottom:6px">Disponibilité VLS — en ce moment</p>
+      <div style="display:flex;flex-direction:column;gap:5px">
+        <div style="display:flex;align-items:center;gap:7px;font-size:10px">
+          <span style="flex:1;color:#555">VLS Comédie</span>
+          <div style="flex:2;background:#f0f0f0;border-radius:4px;height:8px;overflow:hidden"><div style="width:35%;height:100%;background:#43a047;border-radius:4px"></div></div>
+          <span style="color:#43a047;font-weight:600;width:32px;text-align:right">7/20</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:7px;font-size:10px">
+          <span style="flex:1;color:#555">VLS Corum</span>
+          <div style="flex:2;background:#f0f0f0;border-radius:4px;height:8px;overflow:hidden"><div style="width:85%;height:100%;background:#f9a825;border-radius:4px"></div></div>
+          <span style="color:#f9a825;font-weight:600;width:32px;text-align:right">17/20</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:7px;font-size:10px">
+          <span style="flex:1;color:#555">VLS Antigone</span>
+          <div style="flex:2;background:#f0f0f0;border-radius:4px;height:8px;overflow:hidden"><div style="width:7%;height:100%;background:#e53935;border-radius:4px"></div></div>
+          <span style="color:#e53935;font-weight:600;width:32px;text-align:right">1/15</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="detail">
+    <p class="dtitle">E4 — Prédictions & Affluence</p>
+    <div class="dbadge-row"><span class="spr">Sprint 3 · S6</span><span class="b-ora">Haute</span><span class="b-grn">Pôle A — ML</span></div>
+    <p class="dsub">Prévision d'occupation des stations P+R et VLS sur les 24h suivantes. Modèle Prophet (Meta) entraîné sur le dataset simulé 8 861 trajets. Alerte proactive si saturation > 80% prévue dans les 30 prochaines minutes. Barres de disponibilité VLS en temps réel.</p>
+    <div class="srow"><i class="ti ti-brain"></i><div><div class="slbl">Modèle ML Prophet</div><div class="sdesc">Prophet est un modèle de prévision de séries temporelles développé par Meta, adapté aux données avec saisonnalité (hebdo + journalière). Entraîné sur : ts=heure, y=taux_occupation. MAE cible ≤ 15%. Endpoint FastAPI : GET /predict?station_id=PR-001&horizon=24h.</div></div></div>
+    <div class="srow"><i class="ti ti-bell"></i><div><div class="slbl">Alertes push configurables</div><div class="sdesc">Flutter LocalNotifications plugin. Toggle par station ("Alertes P+R Mosson : ON"). Seuil configurable (80% par défaut). Message : "P+R Mosson sera saturé à 08h15 — partez avant 07h45".</div></div></div>
+    <div class="srow"><i class="ti ti-chart-line"></i><div><div class="slbl">Courbe Prophet + IC</div><div class="sdesc">Courbe principale (occupation prévue) + zone ombrée (intervalle de confiance 80%). Ligne seuil 80% en pointillés orange. Pic mis en évidence par point rouge + annotation heure.</div></div></div>
+    <div class="srow"><i class="ti ti-bike"></i><div><div class="slbl">Disponibilité VLS live</div><div class="sdesc">Barre de progression par station. Couleur : vert &lt; 60%, orange 60–90%, rouge &gt; 90% d'occupation (station quasi vide). Données JSON simulées S3, API JCDecaux S5+.</div></div></div>
+    <div class="us-row"><span class="us">US-018</span><span class="us">US-019</span><span class="us">US-020</span><span class="us">US-024</span><span class="us">US-025</span></div>
+  </div>
+</div>
+
+<!-- ── E5 QUALITÉ AIR ──────────────────────────────────────────────────────── -->
+<div class="screen-wrap" id="s4">
+  <div class="phone">
+    <div class="sbar"><span>10:01</span><span>5G ●●●</span></div>
+    <div class="appbar">
+      <span class="ttl">Qualité de l'air</span>
+      <i class="ti ti-settings" style="font-size:16px;color:#888"></i>
+    </div>
+    <div style="padding:10px;background:#fff;min-height:390px">
+      <div style="display:flex;justify-content:center;margin-bottom:10px">
+        <div style="position:relative;width:110px;height:110px">
+          <svg width="110" height="110" viewBox="0 0 110 110">
+            <circle cx="55" cy="55" r="44" fill="none" stroke="#f0f0f0" stroke-width="11"/>
+            <circle cx="55" cy="55" r="44" fill="none" stroke="#43a047" stroke-width="11" stroke-dasharray="207 277" stroke-dashoffset="69" stroke-linecap="round" transform="rotate(-90 55 55)"/>
+            <text x="55" y="50" text-anchor="middle" font-size="24" font-weight="600" fill="#1a1a1a" font-family="Arial">42</text>
+            <text x="55" y="62" text-anchor="middle" font-size="11" fill="#43a047" font-family="Arial">Bon</text>
+            <text x="55" y="73" text-anchor="middle" font-size="9" fill="#888" font-family="Arial">Indice AQI</text>
+          </svg>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-bottom:10px">
+        <div style="background:#f5f7fa;border-radius:8px;padding:7px;text-align:center">
+          <p style="font-size:17px;font-weight:600;color:#1a1a1a">18</p>
+          <p style="font-size:9px;color:#888">NO₂ µg/m³</p>
+        </div>
+        <div style="background:#f5f7fa;border-radius:8px;padding:7px;text-align:center">
+          <p style="font-size:17px;font-weight:600;color:#f9a825">22</p>
+          <p style="font-size:9px;color:#888">PM2.5</p>
+        </div>
+        <div style="background:#f5f7fa;border-radius:8px;padding:7px;text-align:center">
+          <p style="font-size:17px;font-weight:600;color:#1a1a1a">61</p>
+          <p style="font-size:9px;color:#888">O₃ µg/m³</p>
+        </div>
+      </div>
+      <p style="font-size:10px;font-weight:600;margin-bottom:6px">Historique 7 jours (IQA)</p>
+      <div style="margin-bottom:10px">
+        <svg width="100%" height="55" viewBox="0 0 200 55">
+          <rect x="8" y="22" width="18" height="33" fill="#43a047" rx="3"/>
+          <rect x="34" y="16" width="18" height="39" fill="#43a047" rx="3"/>
+          <rect x="60" y="4" width="18" height="51" fill="#f9a825" rx="3"/>
+          <rect x="86" y="26" width="18" height="29" fill="#43a047" rx="3"/>
+          <rect x="112" y="9" width="18" height="46" fill="#f9a825" rx="3"/>
+          <rect x="138" y="29" width="18" height="26" fill="#43a047" rx="3"/>
+          <rect x="164" y="19" width="18" height="36" fill="#43a047" rx="3"/>
+          <line x1="0" y1="8" x2="200" y2="8" stroke="#e53935" stroke-width="1" stroke-dasharray="4,3"/>
+          <text x="2" y="6" font-size="7" fill="#e53935" font-family="Arial">OMS 75</text>
+        </svg>
+        <div style="display:flex;justify-content:space-between;font-size:9px;color:#aaa;padding:0 4px">
+          <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;background:#f5f7fa;border-radius:9px;padding:9px;margin-bottom:6px">
+        <div>
+          <p style="font-size:11px;font-weight:600">Alertes pollution</p>
+          <p style="font-size:10px;color:#888">Notification si IQA &gt; 75</p>
+        </div>
+        <div class="tgl on"></div>
+      </div>
+      <div style="background:#e6f9f0;border:1px solid #b6e8d5;border-radius:8px;padding:8px;font-size:10px;color:#1D6B4A">
+        <i class="ti ti-bike" style="font-size:13px"></i> Conditions favorables au vélo aujourd'hui
+      </div>
+    </div>
+  </div>
+  <div class="detail">
+    <p class="dtitle">E5 — Qualité de l'air (IQA)</p>
+    <div class="dbadge-row"><span class="spr">Sprint 3 · S6</span><span class="b-ora">Haute</span><span class="b-grn">Pôles A+B</span></div>
+    <p class="dsub">Affichage de l'indice de qualité de l'air (IQA/AQI) en temps réel via mock Atmo France. Jauge SVG animée avec code couleur OMS. Polluants détaillés (NO₂, PM2.5, O₃). Historique 7 jours en histogramme. Alertes push configurables. Intégration dans E3 pour les recommandations de mode.</p>
+    <div class="srow"><i class="ti ti-wind"></i><div><div class="slbl">Source données Atmo France</div><div class="sdesc">API Atmo France (données publiques gratuites). Sprint 3–S6 : mock JSON simulé (distribution gaussienne par zone/heure, cf. dataset simulé). Migration API réelle dès que les accès sont disponibles (formulaire data.atmo.fr).</div></div></div>
+    <div class="srow"><i class="ti ti-gauge"></i><div><div class="slbl">Jauge IQA + polluants</div><div class="sdesc">Anneau SVG : 0–50 Bon (vert), 51–100 Modéré (jaune), 101–150 Mauvais pour groupes sensibles (orange), 151–200 Mauvais (rouge), &gt;200 Très mauvais (violet). Valeurs NO₂, PM2.5, O₃ en µg/m³ sous la jauge.</div></div></div>
+    <div class="srow"><i class="ti ti-bell"></i><div><div class="slbl">Alertes push (US-022)</div><div class="sdesc">Toggle → notification locale Flutter si IQA &gt; 75 (seuil OMS pour personnes sensibles). Message contextualisé : "Pic de pollution prévu à 17h — le vélo n'est pas recommandé. Itinéraire bus disponible."</div></div></div>
+    <div class="srow"><i class="ti ti-route"></i><div><div class="slbl">Liaison avec E3</div><div class="sdesc">Si IQA de la zone du trajet vélo &gt; 75 → bandeau automatique sur E3. La recommandation de mode intègre l'IQA en plus du CO2 (arbitrage santé vs empreinte).</div></div></div>
+    <div class="us-row"><span class="us">US-021</span><span class="us">US-022</span><span class="us">US-023</span><span class="us">US-024</span></div>
+  </div>
+</div>
+
+<!-- ── E6 DASHBOARD + RGPD ─────────────────────────────────────────────────── -->
+<div class="screen-wrap" id="s5">
+  <div class="phone">
+    <div class="sbar"><span>10:10</span><span>5G ●●●</span></div>
+    <div class="appbar">
+      <span class="ttl">Mon impact & données</span>
+      <i class="ti ti-settings" style="font-size:16px;color:#888"></i>
+    </div>
+    <div style="padding:10px;background:#fff;min-height:390px">
+      <div class="kgrid">
+        <div class="kc"><div class="kv" style="color:#1D6B4A">2,4<span style="font-size:11px">kg</span></div><div class="kl">CO2 économisé</div></div>
+        <div class="kc"><div class="kv" style="color:#1565c0">4,2<span style="font-size:11px">/5</span></div><div class="kl">Satisfaction</div></div>
+        <div class="kc"><div class="kv" style="color:#f9a825">0,023<span style="font-size:10px">€</span></div><div class="kl">Cloud / Go</div></div>
+        <div class="kc"><div class="kv" style="color:#6C3483">68<span style="font-size:11px">%</span></div><div class="kl">Report modal</div></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0 5px">
+        <p style="font-size:10px;font-weight:600">Trajets éco — 7 derniers jours</p>
+        <span style="font-size:10px;color:#1D6B4A;font-weight:500">23 trajets ✓</span>
+      </div>
+      <svg width="100%" height="48" viewBox="0 0 200 48" style="display:block;margin-bottom:10px;background:#f5f7fa;border-radius:8px;padding:4px">
+        <rect x="10" y="20" width="18" height="28" fill="#1D6B4A" rx="2"/>
+        <rect x="36" y="14" width="18" height="34" fill="#1D6B4A" rx="2"/>
+        <rect x="62" y="6" width="18" height="42" fill="#1D6B4A" rx="2"/>
+        <rect x="88" y="18" width="18" height="30" fill="#43a047" rx="2"/>
+        <rect x="114" y="10" width="18" height="38" fill="#1D6B4A" rx="2"/>
+        <rect x="140" y="22" width="18" height="26" fill="#f9a825" rx="2"/>
+        <rect x="166" y="14" width="18" height="34" fill="#1D6B4A" rx="2"/>
+        <text x="19" y="46" font-size="7" fill="#888" text-anchor="middle" font-family="Arial">L</text>
+        <text x="45" y="46" font-size="7" fill="#888" text-anchor="middle" font-family="Arial">M</text>
+        <text x="71" y="46" font-size="7" fill="#888" text-anchor="middle" font-family="Arial">M</text>
+        <text x="97" y="46" font-size="7" fill="#888" text-anchor="middle" font-family="Arial">J</text>
+        <text x="123" y="46" font-size="7" fill="#888" text-anchor="middle" font-family="Arial">V</text>
+        <text x="149" y="46" font-size="7" fill="#f9a825" text-anchor="middle" font-family="Arial">S</text>
+        <text x="175" y="46" font-size="7" fill="#888" text-anchor="middle" font-family="Arial">D</text>
+      </svg>
+      <p style="font-size:10px;font-weight:600;margin-bottom:7px">Mes données personnelles — RGPD</p>
+      <div style="display:flex;align-items:center;gap:9px;padding:6px 0;border-bottom:1px solid #f0f0f0;font-size:10px;color:#555">
+        <div class="tgl on"></div>Position GPS (active — consentement 12/05/2026)
+      </div>
+      <div style="display:flex;align-items:center;gap:9px;padding:6px 0;border-bottom:1px solid #f0f0f0;font-size:10px;color:#555">
+        <div class="tgl off"></div>Données analytiques (désactivé)
+      </div>
+      <div style="display:flex;align-items:center;gap:9px;padding:6px 0;font-size:10px;color:#555">
+        <div class="tgl on"></div>Historique trajets (rétention 90 jours)
+      </div>
+      <button style="width:100%;border:1px solid #e53935;color:#e53935;background:transparent;border-radius:8px;padding:9px;font-size:11px;font-weight:600;cursor:pointer;margin-top:9px;display:flex;align-items:center;justify-content:center;gap:5px;font-family:inherit">
+        <i class="ti ti-trash"></i>Supprimer mon compte et mes données
+      </button>
+    </div>
+  </div>
+  <div class="detail">
+    <p class="dtitle">E6 — Dashboard KPIs + Confidentialité RGPD</p>
+    <div class="dbadge-row"><span class="spr">Sprint 2–3 · S5–S6</span><span class="b-red">Critique (RGPD)</span><span class="b-grn">Pôles B+C</span></div>
+    <p class="dsub">Écran double fonction : (1) tableau de bord de l'impact personnel du citoyen (CO2 économisé, satisfaction, report modal, coût Cloud), et (2) gestion des consentements RGPD et droits d'accès/effacement. La section RGPD est obligatoire dès Sprint 2 — non-négociable pour l'APK v0.2.</p>
+    <div class="srow"><i class="ti ti-leaf"></i><div><div class="slbl">KPIs citoyen</div><div class="sdesc">4 métriques clés : CO2 économisé (kg) · Satisfaction moyenne /5 · Coût Cloud/Go traité (€ — KPI FinOps) · Taux de report modal (%). Mis à jour en temps réel à chaque trajet complété.</div></div></div>
+    <div class="srow"><i class="ti ti-chart-bar"></i><div><div class="slbl">Histogramme trajets 7j</div><div class="sdesc">Barres SVG par jour. Vert foncé = trajet éco (vélo/bus/tram). Vert clair = mixte (P+R). Orange = voiture. Objectif UX : rendre la progression visible pour inciter la régularité des modes doux.</div></div></div>
+    <div class="srow"><i class="ti ti-shield-check"></i><div><div class="slbl">Consentements RGPD (OBLIGATOIRE)</div><div class="sdesc">3 toggles indépendants : GPS / analytics / historique. Chaque toggle = révocable à tout moment. Timestamp du consentement affiché (date de l'accord). Stocké côté serveur (conformité Art. 7 RGPD). Si GPS OFF → app passe en mode dégradé (carte sans géoloc).</div></div></div>
+    <div class="srow"><i class="ti ti-trash"></i><div><div class="slbl">Droit à l'effacement (Art. 17)</div><div class="sdesc">Bouton rouge "Supprimer mon compte" → dialog de confirmation double (tap + texte). Appel endpoint DELETE /account → cascade PostgreSQL + InfluxDB. Délai d'exécution &lt; 72h documenté. Email de confirmation automatique. Audit log de la suppression.</div></div></div>
+    <div class="srow"><i class="ti ti-download"></i><div><div class="slbl">Export données (Art. 20)</div><div class="sdesc">Bouton "Exporter mes données (JSON)" → endpoint GET /account/export → fichier JSON téléchargeable contenant tous les trajets pseudonymisés de l'utilisateur.</div></div></div>
+    <div class="us-row"><span class="us">US-026</span><span class="us">US-027</span><span class="us">US-028</span><span class="us">US-029</span><span class="us">US-033</span><span class="us">US-034</span><span class="us">US-035</span><span class="us">US-036</span><span class="us">US-037</span></div>
+  </div>
+</div>
+
+<footer>
+  Modality-Flow — SAE 2 Éco-Mobilité 2026 · Wireframes Phase 3 (Conception UI/UX) · Semaine 3 · Pôle A — Conception
+  <br>Outil : Flutter 3.x / flutter_map / OpenStreetMap · Charte graphique : vert #1D6B4A, bleu #1B4F91, fond blanc #fff
+</footer>
+
+<script>
+const screens = document.querySelectorAll('.screen-wrap');
+const tabs = document.querySelectorAll('.tab');
+function show(n) {
+  screens.forEach((s,i) => { s.classList.toggle('show', i===n); });
+  tabs.forEach((t,i) => { t.classList.toggle('active', i===n); });
+}
+</script>
+</body>
+</html>
